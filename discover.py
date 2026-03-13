@@ -49,6 +49,26 @@ def cmd_search(reddit: praw.Reddit, query: str, limit: int = 10) -> None:
         print()
 
 
+def cmd_rules(reddit: praw.Reddit, subreddit_name: str) -> None:
+    """Display the rules for a subreddit."""
+    try:
+        sub = reddit.subreddit(subreddit_name)
+        rules = sub.rules()["rules"] if isinstance(sub.rules(), dict) else list(sub.rules)
+    except Exception as e:
+        print(f"Error fetching rules for r/{subreddit_name}: {e}")
+        return
+
+    if not rules:
+        print(f"r/{subreddit_name} has no published rules.")
+        return
+
+    print(f"\nRules for r/{subreddit_name}:\n")
+    for i, rule in enumerate(rules, 1):
+        name = rule.get("short_name", rule) if isinstance(rule, dict) else str(rule)
+        print(f"  {i}. {name}")
+    print()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Find the right subreddits before posting.",
@@ -60,11 +80,17 @@ def main() -> None:
     sp_search.add_argument("query", help="Search query (e.g., 'zsh plugins')")
     sp_search.add_argument("-n", "--limit", type=int, default=10, help="Max results")
 
+    # rules
+    sp_rules = subparsers.add_parser("rules", help="Show rules for a subreddit")
+    sp_rules.add_argument("subreddit", help="Subreddit name (without r/)")
+
     args = parser.parse_args()
     reddit = get_reddit()
 
     if args.command == "search":
         cmd_search(reddit, args.query, args.limit)
+    elif args.command == "rules":
+        cmd_rules(reddit, args.subreddit)
 
 
 if __name__ == "__main__":
