@@ -69,6 +69,25 @@ def cmd_rules(reddit: praw.Reddit, subreddit_name: str) -> None:
     print()
 
 
+def cmd_info(reddit: praw.Reddit, subreddit_name: str) -> None:
+    """Show a summary of a subreddit."""
+    try:
+        sub = reddit.subreddit(subreddit_name)
+        # Force fetch
+        _ = sub.subscribers
+    except Exception as e:
+        print(f"Error fetching r/{subreddit_name}: {e}")
+        return
+
+    print(f"\nr/{sub.display_name}")
+    print(f"  Subscribers: {sub.subscribers:,}")
+    print(f"  Created: {sub.created_utc}")
+    print(f"  Type: {sub.subreddit_type}")
+    if sub.public_description:
+        print(f"  Description: {sub.public_description.strip()[:120]}")
+    print()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Find the right subreddits before posting.",
@@ -84,6 +103,10 @@ def main() -> None:
     sp_rules = subparsers.add_parser("rules", help="Show rules for a subreddit")
     sp_rules.add_argument("subreddit", help="Subreddit name (without r/)")
 
+    # info
+    sp_info = subparsers.add_parser("info", help="Show subreddit summary")
+    sp_info.add_argument("subreddit", help="Subreddit name (without r/)")
+
     args = parser.parse_args()
     reddit = get_reddit()
 
@@ -91,6 +114,8 @@ def main() -> None:
         cmd_search(reddit, args.query, args.limit)
     elif args.command == "rules":
         cmd_rules(reddit, args.subreddit)
+    elif args.command == "info":
+        cmd_info(reddit, args.subreddit)
 
 
 if __name__ == "__main__":
