@@ -14,6 +14,17 @@ This tool helps you:
 
 Everything runs locally in your terminal. No data is stored, exported, or shared.
 
+## What It Does (and Doesn't Do)
+
+| ✅ Does | ❌ Does NOT |
+|---------|------------|
+| Search subreddits by keyword | Post, comment, or vote |
+| Read public subreddit descriptions | Send messages or DMs |
+| Display community rules | Scrape or store any data |
+| Show subscriber counts | Run unattended or on a schedule |
+
+This is a **read-only, interactive** tool for personal use.
+
 ## Installation
 
 Requires Python 3.10+ and [PRAW](https://praw.readthedocs.io/).
