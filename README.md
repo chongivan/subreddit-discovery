@@ -70,6 +70,24 @@ python discover.py rules commandline
 python discover.py info opensource
 ```
 
+### Example Output
+
+```
+$ python discover.py search "terminal tools"
+
+Found 5 subreddits:
+
+  r/commandline (423K subscribers)
+  "For anything regarding the command line, in any OS"
+  Rules: No memes, no piracy, use descriptive titles
+
+  r/terminal (12K subscribers)
+  "Terminal emulators, shells, and CLI tools"
+  Rules: Stay on topic, no low-effort posts
+
+  ...
+```
+
 ## License
 
 [MIT](LICENSE)
