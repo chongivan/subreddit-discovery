@@ -88,6 +88,15 @@ Found 5 subreddits:
   ...
 ```
 
+## Rate Limiting
+
+This tool respects Reddit's API guidelines:
+
+- Uses PRAW's built-in rate limiter (no custom overrides)
+- Expected volume: **under 10 requests per minute**
+- Intended for manual, interactive use — a few times per week at most
+- Includes a descriptive `User-Agent` string identifying the app and author
+
 ## License
 
 [MIT](LICENSE)
