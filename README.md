@@ -1,5 +1,6 @@
 # Subreddit Discovery
 
+
 A simple Python CLI tool to find relevant subreddits before posting. Search by keyword, read community rules, and understand each subreddit's culture — so you post in the right place.
 
 ## Why
@@ -96,6 +97,17 @@ This tool respects Reddit's API guidelines:
 - Expected volume: **under 10 requests per minute**
 - Intended for manual, interactive use — a few times per week at most
 - Includes a descriptive `User-Agent` string identifying the app and author
+
+## Project Structure
+
+```
+subreddit-discovery/
+├── discover.py          # Main CLI entry point
+├── requirements.txt     # Python dependencies (PRAW)
+├── .env.example         # Template for Reddit API credentials
+├── .gitignore           # Ignores .env, .venv, __pycache__
+└── README.md            # This file
+```
 
 ## License
 
