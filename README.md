@@ -1,5 +1,8 @@
 # Subreddit Discovery
 
+<p align="center">
+  <img src="mascot.jpeg" alt="Subreddit Discovery mascot" width="600">
+</p>
 
 A simple Python CLI tool to find relevant subreddits before posting. Search by keyword, read community rules, and understand each subreddit's culture — so you post in the right place.
 
